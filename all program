@@ -1,0 +1,379 @@
+# basic operations on image:
+
+from PIL import Image
+import matplotlib.pyplot as plt
+from matplotlib.pyplot import subplot
+
+image = Image.open("img.png")
+
+# image resizing
+resizing = image.resize((300,400))
+
+# image rotation
+rotation = image.rotate(180)
+
+# image crop
+#width, height = image.size
+#area = ( 0, 0, width/2, height/2)
+cropping = image.crop( ( 300 , 30 , 1400 , 900) )     # ( left , top , right , bottom)
+
+# display image
+plt.figure(figsize=( 8, 5))
+
+plt.subplot(221)
+plt.title("original image")
+plt.imshow(image)
+plt.axis("off")
+
+plt.subplot(222)
+plt.title("resized image")
+plt.imshow(resizing)
+plt.axis("off")
+
+plt.subplot(223)
+plt.title("rotated image")
+plt.imshow(rotation)
+plt.axis("off")
+
+plt.subplot(224)
+plt.title("cropped image")
+plt.imshow(cropping)
+plt.axis("off")
+
+plt.show()
+
+
+# color operations :
+
+import cv2
+import matplotlib.pyplot as plt
+
+img = cv2.imread("img.png")
+
+plt.subplot(231)
+plt.title("WARHAMMER")
+plt.imshow(img)
+plt.axis("off")
+
+# using cv2.COLOR_BGR2GRAY color space
+gray_img = cv2.cvtColor(img , cv2.COLOR_BGR2GRAY )
+plt.subplot(232)
+plt.title("GRAY WARHAMMER")
+plt.imshow(gray_img)
+plt.axis("off")
+
+# using cv2.COLOR_BGR2HSV color space
+hsv_img = cv2.cvtColor(img , cv2.COLOR_BGR2HSV ) #HSV , HSI = Heu(actual color), Saturation(amount of white light mixed),  Value, intencity
+plt.subplot(233)
+plt.title("HSV WARHAMMER")
+plt.imshow(hsv_img)
+plt.axis("off")
+
+# using cv2.COLOR_BGR2RGB color space
+rgb_img = cv2.cvtColor(img , cv2.COLOR_BGR2RGB )
+plt.subplot(234)
+plt.title("RGB WARHAMMER")
+plt.imshow(rgb_img)
+plt.axis("off")
+
+# using cv2.COLOR_BGR2LAB color space
+lab_img = cv2.cvtColor(img , cv2.COLOR_BGR2LAB )
+plt.subplot(235)
+plt.title("LAB WARHAMMER")
+plt.imshow(lab_img)
+plt.axis("off")
+
+plt.show()
+
+
+# histogram :
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Read an input image
+img = cv2.imread("img_2.png")
+
+# Convert image to grayscale
+img_gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+plt.figure(figsize=(8, 7))
+
+# Display original grayscale image
+plt.subplot(221)
+plt.title("WARHAMMER")
+plt.imshow(img_gray, cmap="gray")
+plt.axis("off")
+
+# Calculate histogram of original image
+histogram1 = cv2.calcHist(    [img_gray], [0], None, [256], [0, 256])
+
+# Display original histogram
+plt.subplot(222)
+plt.title("WARHAMMER Histogram")
+plt.plot(histogram1)
+plt.xlabel("Intensity Value")
+plt.ylabel("Pixel Count")
+
+# Histogram equalization
+eq_img = cv2.equalizeHist(img_gray)
+
+# Display equalized image
+plt.subplot(223)
+plt.title("Equalized Image")
+plt.imshow(eq_img, cmap="gray")
+plt.axis("off")
+
+# Calculate histogram of equalized image
+histogram2 = cv2.calcHist(    [eq_img], [0], None, [256], [0, 256])
+
+# Display equalized histogram
+plt.subplot(224)
+plt.title("Equalized Histogram")
+plt.plot(histogram2)
+plt.xlabel("Intensity Value")
+plt.ylabel("Pixel Count")
+
+plt.show()
+
+
+# spatial domain :
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread("img.png")
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+# 1. Average smoothing
+average = cv2.blur(img, (5, 5))
+
+# 2. Gaussian smoothing
+gaussian = cv2.GaussianBlur(img, (5, 5), 0)
+
+# 3. Sharpening filter 1
+kernel1 = np.array([
+    [0, -1, 0],
+    [-1, 5, -1],
+    [0, -1, 0]
+])
+sharp1 = cv2.filter2D(img, -1, kernel1)
+
+# 4. Sharpening filter 2
+kernel2 = np.array([
+    [-2, -2, -2],
+    [-2, 20, -2],
+    [-2, -2, -2]
+])
+sharp2 = cv2.filter2D(img, -1, kernel2)
+
+# Display
+plt.figure(figsize=(10, 7))
+
+plt.subplot(231)
+plt.title("Original")
+plt.imshow(img)
+plt.axis("off")
+
+plt.subplot(232)
+plt.title("Average")
+plt.imshow(average)
+plt.axis("off")
+
+plt.subplot(233)
+plt.title("Gaussian")
+plt.imshow(gaussian)
+plt.axis("off")
+
+plt.subplot(235)
+plt.title("Sharpening 1")
+plt.imshow(sharp1)
+plt.axis("off")
+
+plt.subplot(236)
+plt.title("Sharpening 2")
+plt.imshow(sharp2)
+plt.axis("off")
+
+plt.show()
+
+
+
+# edge detection :
+
+import cv2
+import matplotlib.pyplot as plt
+
+img = cv2.imread("../img_1.png", 0)
+
+# Sobel
+sobel = cv2.Sobel(img, cv2.CV_64F, 1, 0, ksize=3)
+
+# Laplacian
+laplacian = cv2.Laplacian(img, cv2.CV_64F)
+
+# Canny
+canny = cv2.Canny(img, 100, 200)
+
+plt.subplot(221)
+plt.title("Original")
+plt.imshow(img, cmap="gray")
+plt.axis("off")
+
+plt.subplot(222)
+plt.title("Sobel")
+plt.imshow(abs(sobel), cmap="gray")
+plt.axis("off")
+
+plt.subplot(223)
+plt.title("Laplacian")
+plt.imshow(abs(laplacian), cmap="gray")
+plt.axis("off")
+
+plt.subplot(224)
+plt.title("Canny")
+plt.imshow(canny, cmap="gray")
+plt.axis("off")
+
+plt.show()
+
+
+
+# threasholding :
+
+import cv2
+import matplotlib.pyplot as plt
+
+# load the image in grayscale form
+image = cv2.imread("img.png", cv2.IMREAD_GRAYSCALE)
+
+# global thresholding           _, is used to avoid the threshold value ( doesnot show the threshold value with the help of _, )
+t1 , global_thresh = cv2.threshold(image, 127, 255, cv2.THRESH_BINARY)
+
+#adaptive thresholding
+adaptive_thresh = cv2.adaptiveThreshold(image, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY , 199 , 5)
+
+# otsu's thresholding
+t2, otsu_thresh = cv2.threshold(image, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+
+# display the result
+print("global threshold value : ",t1)
+print("otsu's threshold value : ",t2)
+
+plt.figure(figsize=(10,8))
+
+plt.subplot(221)
+plt.imshow(image, cmap="gray")
+plt.title("original image")
+plt.axis("off")
+
+plt.subplot(222)
+plt.imshow(global_thresh, cmap="gray")
+plt.title("global threshold")
+plt.axis("off")
+
+plt.subplot(223)
+plt.imshow(adaptive_thresh, cmap="gray")
+plt.title("adaptive threshold")
+plt.axis("off")
+
+plt.subplot(224)
+plt.imshow(otsu_thresh, cmap="gray")
+plt.title("otsu threshold")
+plt.axis("off")
+
+plt.show()
+
+
+
+# morphological :
+
+import cv2
+import numpy as np
+from matplotlib import pyplot as plt
+
+image = cv2.imread("../img_3.png", 0)
+
+kernel = np.ones((5, 5), np.uint8)
+
+erosion = cv2.erode(image, kernel, iterations=1)
+
+dilation = cv2.dilate(image, kernel, iterations=1)
+
+opening = cv2.morphologyEx(image, cv2.MORPH_OPEN, kernel)
+
+closing = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
+
+
+plt.subplot(231)
+plt.imshow(image, cmap="gray")
+plt.title("Original Image")
+plt.xticks([])
+plt.yticks([])
+
+plt.subplot(232)
+plt.imshow(erosion, cmap="gray")
+plt.title("Erosion")
+plt.xticks([])
+plt.yticks([])
+
+plt.subplot(233)
+plt.imshow(dilation, cmap="gray")
+plt.title("Dilation")
+plt.xticks([])
+plt.yticks([])
+
+plt.subplot(234)
+plt.imshow(opening, cmap="gray")
+plt.title("Opening")
+plt.xticks([])
+plt.yticks([])
+
+plt.subplot(235)
+plt.imshow(closing, cmap="gray")
+plt.title("Closing")
+plt.xticks([])
+plt.yticks([])
+
+plt.show()
+
+
+# text and feature :
+
+import cv2
+import numpy as np
+
+img = cv2.imread("img.png")
+
+# Color feature
+mean_color = np.mean(img, axis=(0, 1))
+
+# Texture feature
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+texture = np.std(gray)
+
+print("Mean BGR Color:", mean_color)
+print("Texture (Standard Deviation):", texture)
+
+
+
+# optical character recorgnization :
+
+import cv2
+import pytesseract
+
+# Read image
+img = cv2.imread("img_1.png", cv2.IMREAD_GRAYSCALE)
+
+# Convert to grayscale
+#gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# Character / text recognition
+text = pytesseract.image_to_string(img)
+
+print("Recognized Text:")
+print(text)
+
+
+
