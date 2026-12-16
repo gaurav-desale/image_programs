@@ -16,6 +16,7 @@ t2, otsu_thresh = cv2.threshold(image, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OT
 # display the result
 print("global threshold value : ",t1)
 print("otsu's threshold value : ",t2)
+
 plt.figure(figsize=(10,8))
 
 plt.subplot(221)

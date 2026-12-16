@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 from matplotlib import pyplot as plt
 
-image = cv2.imread("img.png", 0)
+image = cv2.imread("../img_3.png", 0)
 
 kernel = np.ones((5, 5), np.uint8)
 
